@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #5d4037;
+  --color-primary-light: #8d6e63;
+  --color-primary-dark: #3e2723;
+  --color-secondary: #fdfaf5;
+  --color-secondary-cream: #f5f1e9;
+  --color-accent: #2e7d32;
+  --color-accent-light: #4caf50;
+  --color-text-dark: #2c2c2c;
+  --color-text-muted: #6d6d6d;
+  --color-border: #e0dcd5;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-secondary text-text-dark leading-relaxed antialiased;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif font-bold leading-tight;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-[1200px] mx-auto px-6 md:px-8;
+  }
+  
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white py-3 px-8 rounded font-semibold tracking-wide 
+           inline-flex items-center gap-2 transition-all duration-300
+           hover:bg-primary-light hover:-translate-y-0.5 hover:shadow-lg
+           active:translate-y-0;
+  }
+
+  .glass-nav {
+    @apply bg-white/80 backdrop-blur-md border-b border-black/5;
+  }
+}
+
+/* Custom transitions or special animations */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
